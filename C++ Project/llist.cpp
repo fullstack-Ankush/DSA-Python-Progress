@@ -21,14 +21,13 @@ void insertHead(int value){
     Node *newNode = new Node();
     newNode ->data = value;
     newNode ->prev = NULL;
-    newNode ->next = NULL;
+    newNode ->next = head;
 
     if(head != NULL){
         head->prev = newNode;
-
-        head = newNode;
-        cout<<value<<"inserted at head\n";
     }
+    head = newNode;
+    cout<<value<<" inserted at head\n";
 }
 
 // Insert at tail
@@ -46,13 +45,12 @@ void InsertTail(int value){
     }
 
     Node *temp = head;
-    while(temp ->next != NULL){
+    while(temp->next != NULL){
         temp = temp->next;
-        temp ->next = newNode;
-        newNode ->prev = temp;
-        cout<<value<<"inserted at tail\n";
-
     }
+    temp->next = newNode;
+    newNode->prev = temp;
+    cout<<value<<" inserted at tail\n";
 
 }
 //Deletion Operation
@@ -66,9 +64,9 @@ void deletehead(){
 
     if(head != NULL){
         head->prev = NULL;
-        cout<<temp->data<<"deleted from head\n";
-        delete temp;
     }
+    cout<<temp->data<<" deleted from head\n";
+    delete temp;
 
 
 
